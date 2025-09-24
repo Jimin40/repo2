@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Civic Issue</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏛️ Report a Civic Issue</h1>
+            <p>Help make our city better by reporting issues</p>
+        </header>
+
+        <main>
+            <!-- Report Form -->
+            <div class="card" id="reportForm">
+                <form id="issueForm">
+                    <div class="form-group">
+                        <label for="title">Issue Title *</label>
+                        <input type="text" id="title" name="title" required placeholder="e.g., Pothole on Main Street">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="Roads">Roads & Potholes</option>
+                            <option value="Streetlights">Streetlights</option>
+                            <option value="Garbage">Garbage & Sanitation</option>
+                            <option value="Water">Water & Drainage</option>
+                            <option value="Parks">Parks & Recreation</option>
+                            <option value="Traffic">Traffic & Signage</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4" placeholder="Provide more details about the issue..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo">Photo (Optional)</label>
+                        <input type="file" id="photo" name="photo" accept="image/*" capture="environment">
+                        <div id="photoPreview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <button type="button" id="getLocation" class="btn-secondary">📍 Get Current Location</button>
+                        <div id="mapContainer">
+                            <div id="map"></div>
+                        </div>
+                        <input type="hidden" id="latitude" name="latitude">
+                        <input type="hidden" id="longitude" name="longitude">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reporter_name">Your Name (Optional)</label>
+                        <input type="text" id="reporter_name" name="reporter_name" placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reporter_contact">Contact (Optional)</label>
+                        <input type="text" id="reporter_contact" name="reporter_contact" placeholder="Email or Phone">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Submit Report</button>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div class="card hidden" id="successMessage">
+                <div class="success-icon">✅</div>
+                <h2>Report Submitted Successfully!</h2>
+                <p>Thank you for helping make our city better. Your report has been received and will be reviewed shortly.</p>
+                <p>Report ID: <strong id="reportId"></strong></p>
+                <button onclick="location.reload()" class="btn-primary">Submit Another Report</button>
+                <button onclick="viewReports()" class="btn-secondary">View All Reports</button>
+            </div>
+
+            <!-- Reports List -->
+            <div class="card hidden" id="reportsList">
+                <h2>Recent Reports</h2>
+                <button onclick="showReportForm()" class="btn-secondary mb-3">← Back to Form</button>
+                <div id="reportsContainer"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2025 Civic Reporting System | Government of Jharkhand</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
